@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/hub-extra.css">
 </head>
 <body>
   <div class="app-shell">
@@ -20,6 +21,9 @@
         <a class="nav-link active" href="#overview" data-page="overview"><span>◫</span> Overview</a>
         <a class="nav-link" href="#projects" data-page="projects"><span>▦</span> My projects</a>
         <a class="nav-link" href="#infrastructure" data-page="infrastructure"><span>⌁</span> Infrastructure</a>
+        <a class="nav-link" href="#domains" data-page="domains"><span>◎</span> Domains</a>
+        <a class="nav-link" href="#deployments" data-page="deployments"><span>↥</span> Deployments</a>
+        <a class="nav-link" href="#alerts" data-page="alerts"><span>◉</span> Alerts & reminders</a>
         <a class="nav-link" href="#tools" data-page="tools"><span>✳</span> Cloud tools</a>
       </nav>
       <div class="side-bottom">
@@ -54,10 +58,38 @@
           <article class="panel"><div class="panel-heading"><div><h2>Infrastructure</h2><p class="muted">Your connected services</p></div><span class="panel-symbol">⌘</span></div><a class="service-row" href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer"><span class="service-logo cloud">☁</span><span><b>Cloudflare</b><small>DNS, Workers and security</small></span><span class="row-arrow">↗</span></a><a class="service-row" href="https://github.com/dipesh-timilsina" target="_blank" rel="noreferrer"><span class="service-logo git">⌂</span><span><b>GitHub</b><small>Source code and deployments</small></span><span class="row-arrow">↗</span></a><a class="service-row" href="https://vercel.com/dashboard" target="_blank" rel="noreferrer"><span class="service-logo vercel">▲</span><span><b>Vercel</b><small>Project deployments</small></span><span class="row-arrow">↗</span></a></article>
           <article class="panel" id="tools"><div class="panel-heading"><div><h2>Cloud tools</h2><p class="muted">Planned additions for this workspace</p></div><span class="coming-pill">COMING NEXT</span></div><div class="tool-row"><span class="tool-icon">▣</span><span><b>Personal storage</b><small>Cloudflare R2 file space</small></span><span class="tool-state">Planned</span></div><div class="tool-row"><span class="tool-icon">◷</span><span><b>Scheduled automation</b><small>Lightweight recurring tasks</small></span><span class="tool-state">Planned</span></div><div class="tool-row"><span class="tool-icon">⌁</span><span><b>Activity log</b><small>Infrastructure events</small></span><span class="tool-state">Planned</span></div></article>
         </div>
+        <section class="hub-section" id="domains">
+          <div class="section-heading"><div><h2>Domains & renewals</h2><p class="muted">Your domain portfolio and renewal reminders.</p></div><span class="count-pill" id="domainCount">8 DOMAINS</span></div>
+          <div class="panel"><div class="domain-grid" id="domainGrid"></div><div class="reminder-editor"><div><b>Renewal reminder</b><small>Set a renewal date for any domain. Dates are saved privately in this browser.</small></div><select id="reminderDomain" aria-label="Choose domain"></select><input id="reminderDate" type="date" aria-label="Renewal date"><button id="saveReminder" class="action-button">Save reminder</button></div><div id="reminderList" class="reminder-list"></div></div>
+        </section>
+        <section class="hub-section" id="deployments">
+          <div class="section-heading"><div><h2>Deployment activity</h2><p class="muted">Recent Vercel deployments and Cloudflare Workers.</p></div><button class="action-button secondary" id="refreshIntegrations">Refresh</button></div>
+          <div class="integration-grid">
+            <article class="panel"><div class="panel-heading"><div><h2>Vercel</h2><p class="muted" id="vercelStatus">Checking connection…</p></div><span class="service-logo vercel">▲</span></div><div id="vercelDeployments" class="integration-list"><div class="watchdog-empty">Loading deployments…</div></div><a class="text-link" href="https://vercel.com/dashboard" target="_blank" rel="noreferrer">Open Vercel dashboard ↗</a></article>
+            <article class="panel"><div class="panel-heading"><div><h2>Cloudflare Workers</h2><p class="muted" id="workerStatus">Checking connection…</p></div><span class="service-logo cloud">☁</span></div><div id="workerList" class="integration-list"><div class="watchdog-empty">Loading Workers…</div></div><a class="text-link" href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">Open Cloudflare dashboard ↗</a></article>
+          </div>
+          <p class="integration-note">Private account data is retrieved server-side. Add the optional API tokens as Worker secrets to enable live deployment details. No tokens are stored in browser code.</p>
+        </section>
+        <section class="hub-section" id="alerts">
+          <div class="section-heading"><div><h2>Alerts & activity</h2><p class="muted">Website incidents and upcoming domain renewals.</p></div><span class="count-pill" id="alertCount">UP TO DATE</span></div>
+          <div class="panel"><div id="alertList" class="integration-list"><div class="watchdog-empty">Loading alerts…</div></div></div>
+        </section>
+        <section class="hub-section" id="quick-actions">
+          <div class="section-heading"><div><h2>Quick actions</h2><p class="muted">Jump straight into the services you manage most.</p></div></div>
+          <div class="quick-action-grid">
+            <a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">☁ <span><b>Manage DNS & security</b><small>Cloudflare dashboard</small></span><i>↗</i></a>
+            <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank" rel="noreferrer">⌘ <span><b>Manage Workers</b><small>Deployments and versions</small></span><i>↗</i></a>
+            <a href="https://vercel.com/dashboard" target="_blank" rel="noreferrer">▲ <span><b>Manage deployments</b><small>Vercel projects</small></span><i>↗</i></a>
+            <a href="https://github.com/dipesh-timilsina" target="_blank" rel="noreferrer">⌂ <span><b>Open GitHub</b><small>Repositories and source</small></span><i>↗</i></a>
+            <a href="https://watchdog.dipeshtimilsina.com.np/" target="_blank" rel="noreferrer">◉ <span><b>Open Watchdog</b><small>Monitoring and incidents</small></span><i>↗</i></a>
+            <a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">◇ <span><b>Manage domain zones</b><small>DNS and domain settings</small></span><i>↗</i></a>
+          </div>
+        </section>
         <footer><span>DT INFRASTRUCTURE <span class="footer-sep">·</span> PERSONAL CONTROL CENTRE</span><span>Built for simplicity. Hosted on Cloudflare.</span></footer>
       </section>
     </main>
   </div>
   <script src="/app.js"></script>
+  <script src="/hub-extra.js"></script>
 </body>
 </html>
