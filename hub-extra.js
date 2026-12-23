@@ -13,7 +13,7 @@
   const saveReminders = value => { try { localStorage.setItem(reminderKey,JSON.stringify(value)); } catch {} };
   const domainGrid = $("domainGrid");
   if (domainGrid) {
-    domainGrid.innerHTML = domains.map(([domain,name]) => '<div class="domain-item"><span class="status-dot green"></span><div class="domain-main"><b>'+safe(name)+'</b><small>'+safe(domain)+'</small><a href="https://'+safe(domain)+'/" target="_blank" rel="noreferrer">Open website ↗</a></div><span class="mini-state">REGISTERED</span></div>').join("");
+    domainGrid.innerHTML = domains.map(([domain,name]) => '<div class="domain-item"><span class="mini-state">WEB</span><div class="domain-main"><b>'+safe(name)+'</b><small>'+safe(domain)+'</small><a href="https://'+safe(domain)+'/" target="_blank" rel="noreferrer">Open website ↗</a></div><span class="mini-state">PROJECT DOMAIN</span></div>').join("");
     $("domainCount").textContent = domains.length+" DOMAINS";
     $("reminderDomain").innerHTML = domains.map(([domain,name])=>'<option value="'+safe(domain)+'">'+safe(name)+'</option>').join("");
   }
